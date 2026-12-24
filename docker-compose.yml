@@ -1,0 +1,51 @@
+services:
+  db:
+    image: ${PGROUTING_IMAGE:-pgrouting/pgrouting:16-3.7-4.0.3}
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-route_planner}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-route_planner}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql://postgres:postgres@db:5432/route_planner}
+      PILOT_TIMEZONE: ${PILOT_TIMEZONE:-Asia/Kolkata}
+      WEATHER_API_URL: ${WEATHER_API_URL:-https://api.open-meteo.com/v1/forecast}
+      WEATHER_CACHE_SECONDS: ${WEATHER_CACHE_SECONDS:-900}
+      WEATHER_ENABLED: ${WEATHER_ENABLED:-true}
+      DETOUR_CAP_RATIO: ${DETOUR_CAP_RATIO:-1.35}
+      MAX_TRIP_KM: ${MAX_TRIP_KM:-8.0}
+      CACHE_DIR: /app/data/corridor_cache
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./web
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:8000}
+    ports:
+      - "5173:80"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:

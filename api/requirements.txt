@@ -1,0 +1,11 @@
+fastapi>=0.115
+uvicorn[standard]>=0.32
+psycopg[binary]>=3.2
+httpx>=0.28
+pydantic>=2.9
+numpy>=1.26
+scipy>=1.12
+pvlib>=0.11
+rasterio>=1.4
+requests>=2.32
+shapely>=2.0

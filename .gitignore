@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+data/
+web/node_modules/
+web/dist/
+*.tif
+*.pbf
+*.geojson
+*.sqlite*
+.DS_Store
+Thumbs.db
+!data/sample/.gitkeep

@@ -1,0 +1,6 @@
+numpy>=1.26
+psycopg[binary]>=3.2
+pvlib>=0.11
+rasterio>=1.4
+requests>=2.32
+shapely>=2.0
