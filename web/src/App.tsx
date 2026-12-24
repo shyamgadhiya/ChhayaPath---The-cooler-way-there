@@ -500,7 +500,7 @@ export default function App() {
               <circle cx="14" cy="7.5" r="1.5" fill="#0f766e" />
             </svg>
             <div>
-              <h1 className="brand-title">ShadeRoute Pilot</h1>
+              <h1 className="brand-title">ChaayaPath</h1>
               <p className="brand-sub">Find the coolest, most comfortable route</p>
             </div>
           </div>

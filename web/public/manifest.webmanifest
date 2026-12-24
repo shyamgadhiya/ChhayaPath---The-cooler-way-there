@@ -1,6 +1,6 @@
 {
-  "name": "ShadeRoute Pilot",
-  "short_name": "ShadeRoute",
+  "name": "ChaayaPath",
+  "short_name": "ChaayaPath",
   "description": "Shaded, low-heat, low-traffic route planner for pedestrians, cyclists, cars, and two-wheelers.",
   "start_url": "/",
   "display": "standalone",
